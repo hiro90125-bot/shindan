@@ -21,7 +21,10 @@ var OWNER = {
   pageTitle: "会社と社長のお金メモ"
 };
 
-/* ---------- ②LINEの友だち追加URL ---------- */
+/* ---------- ②LINE ----------
+   LINE_ID … 公式LINEのベーシックID（@から）。ボタンを押すと、入れた内容が入った状態でトークが開く
+   LINE_URL … 友だち追加のURL（LINE_IDが使えないときの予備）                          */
+var LINE_ID  = "@958pgobu";
 var LINE_URL = "https://lin.ee/xwzTcId";
 
 /* ---------- ③金額の幅（単位：万円）----------
@@ -204,8 +207,9 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     <h2>LINEで送る</h2>
     <div class="sum" id="sum" hidden></div>
     <ol class="steps">
-      <li>下の緑のボタンを押すと、入れた内容が文になってコピーされ、LINEが開きます。</li>
-      <li>トーク画面で入力欄を長押しして「ペースト」、そのまま送ってください。</li>
+      <li>下の緑のボタンを押すと、入れた内容が文になって入った状態で、LINEのトークが開きます。</li>
+      <li>そのまま送信ボタンを押してください。</li>
+      <li>もし文が入っていなかったら、入力欄を長押しして「ペースト」してから送ってください（コピーもしてあります）。</li>
     </ol>
     <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener">内容をコピーして、LINEで送る</a>
     <p class="note">送った内容は、ご相談のためだけに使います。売り込みの連絡はしません。</p>
@@ -245,6 +249,10 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
   $('who').textContent=OWNER.name+'｜'+OWNER.title;
   $('ttl').textContent=OWNER.pageTitle;
   $('fName').textContent=OWNER.name;
+  function lineHref(text){
+    if(!LINE_ID) return LINE_URL;
+    return 'https://line.me/R/oaMessage/'+encodeURIComponent(LINE_ID)+'/?'+encodeURIComponent(text);
+  }
   $('sendBtn').href=LINE_URL;
 
   /* 入れた内容はこの変数の中だけ。どこにも保存しない */
@@ -413,6 +421,7 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
       var n=document.createElement('p'); n.className='s'; n.textContent='選んだ幅のまん中で計算した目安です。'; s.appendChild(n);
     } else s.hidden=true;
     if(!$('preview').hidden) $('preview').textContent=build();
+    $('sendBtn').href=lineHref(build());
   }
 
   /* ---- コピーしてLINEを開く ---- */
@@ -430,8 +439,10 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
   var tt=null;
   function toast(m){ var t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(function(){t.hidden=true},4000); }
   $('sendBtn').onclick=function(){
-    var ok=copy(build());
-    toast(ok?'コピーしました。LINEのトークに貼り付けて送ってください。':'コピーできませんでした。「送る文を見てみる」から文を長押ししてコピーしてください。');
+    var text=build();
+    this.href=lineHref(text);
+    var ok=copy(text);
+    toast(ok?'LINEを開きます。文が入っていたら、そのまま送信してください。':'LINEを開きます。文が入っていなかったら「送る文を見てみる」から文を長押ししてコピーしてください。');
   };
   $('copyBtn').onclick=function(){ toast(copy(build())?'コピーしました。':'コピーできませんでした。文を長押ししてコピーしてください。'); };
   $('showBtn').onclick=function(){
