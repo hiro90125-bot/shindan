@@ -48,12 +48,15 @@ var QUESTIONS = [
    タイプ名で人を下に見る言葉（浪費型など）は使わない。            */
 var TYPES = {
   A: { name: "先を読んで備える社長",
+       key:  "備える",
        one:  "数字で確かめてから動きたい",
        text: "数字を見て先を考えられるのが強みです。いっぽうで、計画がしっかりしているぶん、思いどおりにいかないときに一人で立て直しを抱え込みやすいところがあります。次の一歩は、その計画を誰かに一度、口で説明してみることです。" },
   B: { name: "走りながら決める社長",
+       key:  "走る",
        one:  "考えるより、まず動く",
        text: "動きながら判断できる行動力が強みです。そのぶん、利益とお金の流れがずれていても、気づくのが後になりやすいところがあります。次の一歩は、月に一度だけ、利益と通帳の残高を並べて眺めてみることです。" },
   C: { name: "ひとりで背負って考え抜く社長",
+       key:  "背負う",
        one:  "責任感が強く、弱音を見せない",
        text: "最後まで自分で考え抜く責任感が強みです。いっぽうで、お金の悩みほど誰にも言えず、一人で抱え込みやすいところがあります。次の一歩は、いま気になっていることを1つだけ、誰かに話してみることです。答えが出なくても、整理はできます。" }
 };
@@ -164,7 +167,7 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     var best=Object.keys(TYPES).sort(function(a,b){return score[b]-score[a]})[0];
     var T=TYPES[best];
     $('rName').textContent=T.name; $('rOne').textContent=T.one; $('rText').textContent=T.text;
-    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent=LINE.note;
+    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent="友だち追加のあと、トークで「"+T.key+"」と送ってください。1枚が届きます。"+LINE.note;
     show('result');
   }
   $('startBtn').onclick=function(){i=0;ans=[];render();show('quiz')};
