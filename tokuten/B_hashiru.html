@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>利益と通帳を並べる1枚</title>
+<meta property="og:title" content="利益と通帳を並べる1枚">
+<meta property="og:description" content="走りながら決める社長へ。書きこんで使う1枚です。">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F5FBF8;--white:#fff;--soft:#E3F3EE;--line:#C4E0D8;--navy:#0F4A40;--ink:#17332D;--sub:#44605A;--green:#008E78;--gold:#F07A1C;--gold-l:#FFE27A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;font-weight:500;font-size:18px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;margin-bottom:22px}
+.who{display:inline-block;font-size:16px;font-weight:700;color:var(--sub);background:var(--soft);border-radius:999px;padding:6px 16px}
+.type-k{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin:14px 0 0}
+h1{font-size:28px;line-height:1.4;color:var(--navy);margin:6px 0 8px;font-weight:900}
+.lead{font-size:18px;color:var(--sub);margin:0}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:24px 20px;margin:16px 0}
+.art{padding:14px;text-align:center}
+.art svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+.qn{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin:0 0 6px}
+.q{font-size:22px;font-weight:700;color:var(--navy);line-height:1.5;margin:0 0 6px}
+.hint{font-size:16px;color:var(--sub);margin:0 0 12px}
+textarea,input[type=text]{display:block;width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.6}
+textarea{resize:vertical;min-height:96px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--green);background:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:700;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer;line-height:1.5}
+.chk input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--green)}
+.chk small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
+.month{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.month .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.month label.l{flex:0 0 5.5em;font-size:16px;font-weight:700;color:var(--navy)}
+.month input[type=text]{flex:1;min-width:8em;margin:0}
+.month input.m{flex:0 0 5em;min-width:0}
+.seg{display:flex;gap:6px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-block;min-width:3em;text-align:center;font-size:17px;font-weight:700;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:4px 10px}
+.seg input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.box3 h3{font-size:19px;font-weight:900;color:var(--navy);margin:16px 0 0}
+.box3 p{font-size:15px;color:var(--sub);margin:0}
+.end{font-size:20px;font-weight:700;color:var(--navy);margin:0 0 14px;line-height:1.7}
+.note{font-size:16px;color:var(--sub);margin:12px 0 0}
+.print{font:inherit;display:block;width:100%;font-size:19px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:14px;padding:16px;cursor:pointer;margin-top:18px}
+.dis{font-size:16px;color:var(--sub);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
+@media print{body{background:#fff;font-size:14px}.wrap{max-width:none;padding:0}.card{break-inside:avoid;margin:8px 0;padding:12px 14px}.print,.note.screen{display:none}textarea,input[type=text]{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="who">池田光宏｜お金のプロ</span>
+    <p class="type-k">走りながら決める社長へ</p>
+    <h1>利益と通帳を並べる1枚</h1>
+    <p class="lead">利益とお金は、同じ動きをしません。月に一度、5分だけ並べてみてください。ざっくりの数字で大丈夫です。</p>
+  </header>
+
+  <section class="card art" aria-hidden="true"><svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="440" height="240" rx="16" fill="#E3F3EE"/>
+  <rect x="0" y="196" width="440" height="44" fill="#C4E0D8"/>
+  <path d="M40 104 H110 M24 128 H96 M48 152 H118" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <g transform="translate(176 66)">
+    <circle cx="10" cy="0" r="16" fill="#0F4A40"/>
+    <path d="M-6 22 L22 22 L30 76 L0 80Z" fill="#008E78"/>
+    <path d="M24 32 L52 50 L66 36" fill="none" stroke="#0F4A40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M2 34 L-24 52 L-40 44" fill="none" stroke="#0F4A40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 78 L46 104 L40 128" fill="none" stroke="#0F4A40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 80 L-14 108 L-40 112" fill="none" stroke="#0F4A40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(300 70)">
+    <rect x="0" y="40" width="38" height="86" rx="6" fill="#008E78"/>
+    <rect x="52" y="76" width="38" height="50" rx="6" fill="#F07A1C"/>
+    <text x="19" y="146" font-size="15" font-weight="700" text-anchor="middle" fill="#0F4A40" font-family="sans-serif">利益</text>
+    <text x="71" y="146" font-size="15" font-weight="700" text-anchor="middle" fill="#0F4A40" font-family="sans-serif">通帳</text>
+    <text x="70" y="22" font-size="26" font-weight="900" fill="#F07A1C" font-family="sans-serif">?</text>
+  </g>
+</svg></section>
+
+  <section class="card">
+    <p class="qn">1</p>
+    <p class="q">毎月、ここだけ書く</p>
+    <p class="hint">「ずれ」は、利益の割に通帳が増えていなければ ×、だいたい同じなら ○。</p>
+    <div class="month">
+      <div class="row"><input class="m" type="text" aria-label="1つめの月" placeholder="　月"><span style="font-size:16px;color:var(--sub)">の分</span></div>
+      <div class="row"><label class="l">今月の利益</label><input type="text" placeholder="ざっくりで"></div>
+      <div class="row"><label class="l">月末の通帳</label><input type="text" placeholder="残高"></div>
+      <div class="row"><label class="l">先月より</label><span class="seg"><label><input type="radio" name="z1"><span>増</span></label><label><input type="radio" name="z1"><span>減</span></label></span></div>
+      <div class="row"><label class="l">ずれ</label><span class="seg"><label><input type="radio" name="d1"><span>○</span></label><label><input type="radio" name="d1"><span>△</span></label><label><input type="radio" name="d1"><span>×</span></label></span></div>
+    </div><div class="month">
+      <div class="row"><input class="m" type="text" aria-label="2つめの月" placeholder="　月"><span style="font-size:16px;color:var(--sub)">の分</span></div>
+      <div class="row"><label class="l">今月の利益</label><input type="text" placeholder="ざっくりで"></div>
+      <div class="row"><label class="l">月末の通帳</label><input type="text" placeholder="残高"></div>
+      <div class="row"><label class="l">先月より</label><span class="seg"><label><input type="radio" name="z2"><span>増</span></label><label><input type="radio" name="z2"><span>減</span></label></span></div>
+      <div class="row"><label class="l">ずれ</label><span class="seg"><label><input type="radio" name="d2"><span>○</span></label><label><input type="radio" name="d2"><span>△</span></label><label><input type="radio" name="d2"><span>×</span></label></span></div>
+    </div><div class="month">
+      <div class="row"><input class="m" type="text" aria-label="3つめの月" placeholder="　月"><span style="font-size:16px;color:var(--sub)">の分</span></div>
+      <div class="row"><label class="l">今月の利益</label><input type="text" placeholder="ざっくりで"></div>
+      <div class="row"><label class="l">月末の通帳</label><input type="text" placeholder="残高"></div>
+      <div class="row"><label class="l">先月より</label><span class="seg"><label><input type="radio" name="z3"><span>増</span></label><label><input type="radio" name="z3"><span>減</span></label></span></div>
+      <div class="row"><label class="l">ずれ</label><span class="seg"><label><input type="radio" name="d3"><span>○</span></label><label><input type="radio" name="d3"><span>△</span></label><label><input type="radio" name="d3"><span>×</span></label></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <p class="qn">2</p>
+    <p class="q">ずれたお金は、どこにいましたか</p>
+    <p class="hint">思い当たるものに印を。</p>
+    <label class="chk"><input type="checkbox"><span>売掛金<small>売上は立ったけど、まだ入っていないお金</small></span></label><label class="chk"><input type="checkbox"><span>在庫<small>棚や倉庫で眠っているお金</small></span></label><label class="chk"><input type="checkbox"><span>借入の返済<small>利益の中から、先に出ていくお金</small></span></label><label class="chk"><input type="checkbox"><span>そのほか<small>設備、税金、前払いなど</small></span></label>
+  </section>
+  <section class="card">
+    <p class="qn">3</p>
+    <p class="q">並べてみて、気づいたこと</p>
+    <textarea rows="4" aria-label="気づいたこと" placeholder=""></textarea>
+  </section>
+  <section class="card">
+    <p class="end">どこでお金が止まっているか分かるだけで、打てる手は変わります。</p>
+    <p class="note">一緒に見ることもできます。このLINEのトークで、いつでも一言どうぞ。</p>
+    <button class="print" type="button" onclick="window.print()">紙に印刷する</button>
+    <p class="dis">書いた内容は、この画面の中だけで使います。どこにも送られず、保存もされません。画面を閉じると消えます。</p>
+  </section>
+
+  <footer>このページは 池田光宏 が作成しました。</footer>
+</div>
+</body>
+</html>
