@@ -65,7 +65,7 @@ var TYPES = {
    url には LINE公式アカウントの友だち追加URL（lin.ee で始まる形）をそのまま貼る。
    短縮URLは使わない。LINEが使えない人は mailto:あなたのメール でも可。   */
 var LINE = {
-  button: "このタイプの社長向けの1枚を、LINEで受け取る",
+  button: "LINEをひらいて、友だち追加する",
   url:    "https://lin.ee/xwzTcId",
   note:   "登録しても、こちらから売り込みの連絡はしません。"
 };
@@ -102,6 +102,15 @@ h1{font-size:28px;line-height:1.4;color:var(--navy);margin:14px 0 8px;font-weigh
 .start{font:inherit;display:block;width:100%;font-size:21px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:14px;padding:18px;cursor:pointer}
 footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
 .retry{margin-top:16px;text-align:center}
+.steps{margin:4px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.steps-h{font-size:19px;font-weight:900;color:var(--navy);margin:0 0 4px}
+.step{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--paper)}
+.step-n{font-size:17px;font-weight:900;color:var(--navy);margin:0 0 10px;display:flex;gap:10px;align-items:center;line-height:1.4}
+.step-n b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:30px;font-size:17px}
+.copy{font:inherit;display:block;width:100%;text-align:center;font-size:26px;font-weight:900;color:var(--navy);background:#fff;border:2px dashed var(--green);border-radius:14px;padding:12px 16px;cursor:pointer;line-height:1.3}
+.copy small{display:block;font-size:15px;font-weight:700;color:var(--green);margin-top:4px}
+.copy.done{border-style:solid;background:var(--soft)}
+.step .note{text-align:left;margin:10px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -131,8 +140,19 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     <p class="type-n" id="rName"></p>
     <p class="type-o" id="rOne"></p>
     <p class="type-t" id="rText"></p>
-    <a class="btn" id="rBtn" href="#" target="_blank" rel="noopener"></a>
-    <p class="note" id="rNote"></p>
+    <div class="steps">
+      <p class="steps-h">このタイプ向けの1枚を受け取る</p>
+      <div class="step">
+        <p class="step-n"><b>1</b>LINEで友だち追加する</p>
+        <a class="btn" id="rBtn" href="#" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="step">
+        <p class="step-n"><b>2</b>LINEのトークで、この言葉を送る</p>
+        <button class="copy" id="rCopy" type="button"><span id="rKey"></span><small id="rCopyMsg">タップでコピー</small></button>
+        <p class="note">トークに貼りつけて送ると、あなたのタイプ向けの1枚が届きます。</p>
+      </div>
+      <p class="note" id="rNote"></p>
+    </div>
     <p class="dis">この結果は、答えから見た傾向です。診断や断定ではありません。特定の商品をおすすめするものでもありません。</p>
     <div class="retry"><button class="back" id="retryBtn">もう一度やってみる</button></div>
   </section>
@@ -167,12 +187,22 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     var best=Object.keys(TYPES).sort(function(a,b){return score[b]-score[a]})[0];
     var T=TYPES[best];
     $('rName').textContent=T.name; $('rOne').textContent=T.one; $('rText').textContent=T.text;
-    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent="友だち追加のあと、トークで「"+T.key+"」と送ってください。1枚が届きます。"+LINE.note;
+    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent=LINE.note;
+    $('rKey').textContent=T.key; $('rCopyMsg').textContent='タップでコピー'; $('rCopy').className='copy';
+    $('rCopy').onclick=function(){ copyText(T.key); };
     show('result');
   }
   $('startBtn').onclick=function(){i=0;ans=[];render();show('quiz')};
   $('backBtn').onclick=function(){ if(i>0){i--;render();} };
   $('retryBtn').onclick=function(){show('intro')};
+  function copied(ok){ $('rCopyMsg').textContent= ok ? 'コピーしました。LINEのトークに貼りつけてください' : '長押しでコピーしてください'; if(ok) $('rCopy').className='copy done'; }
+  function copyText(t){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){copied(true)},function(){copied(fallback(t))}); }
+    else { copied(fallback(t)); }
+  }
+  function fallback(t){
+    try{ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0,t.length); var ok=document.execCommand('copy'); document.body.removeChild(a); return ok; }catch(e){ return false; }
+  }
 })();
 </script>
 </body>
