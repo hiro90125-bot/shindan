@@ -137,13 +137,13 @@ textarea.fc{min-height:124px;line-height:1.7;resize:vertical}
           <input class="fc" id="f-tel" type="tel" inputmode="tel" autocomplete="tel">
           <div id="place-box" hidden>
             <label class="lb" for="f-place">ご希望の場所</label>
-            <input class="fc" id="f-place" placeholder="例：会社、◯◯駅の近くのお店 など">
+            <input class="fc" id="f-place" autocomplete="off" placeholder="例：会社、◯◯駅の近くのお店 など">
           </div>
-          <label class="lb" for="f-q">今日いちばん相談したいこと</label>
-          <textarea class="fc" id="f-q" placeholder="例：資金繰りのこと、銀行とのこと、会社を次にどうつなぐか など（任意）"></textarea>
+          <label class="lb" for="f-q">いちばん相談したいこと</label>
+          <textarea class="fc" id="f-q" autocomplete="off" placeholder="例：資金繰りのこと、銀行とのこと、会社を次にどうつなぐか など（任意）"></textarea>
           <label class="lb" for="f-other">そのほか、伝えておきたいこと</label>
-          <textarea class="fc" id="f-other" placeholder="例：経理の担当者も一緒に参加します、先に知っておいてほしいこと など（任意）"></textarea>
-          <input class="hp" id="f-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <textarea class="fc" id="f-other" autocomplete="off" placeholder="例：経理の担当者も一緒に参加します、先に知っておいてほしいこと など（任意）"></textarea>
+          <input class="hp" id="f-web" readonly tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" id="err" hidden></p>
           <button class="btn" type="submit">確認する</button>
         </form>
@@ -253,7 +253,7 @@ textarea.fc{min-height:124px;line-height:1.7;resize:vertical}
   });
   function openConfirm(v){
     var p=st.plans[st.plan];
-    var rows=[['お名前',v.sei+' '+v.mei],['メールアドレス（確認のメールが届きます）',v.mail],['電話番号',v.tel],['場所',p.askPlace&&v.place?v.place:p.where],['今日いちばん相談したいこと',v.q],['そのほか、伝えておきたいこと',v.other]];
+    var rows=[['お名前',v.sei+' '+v.mei],['メールアドレス（確認のメールが届きます）',v.mail],['電話番号',v.tel],['場所',p.askPlace&&v.place?v.place:p.where],['いちばん相談したいこと',v.q],['そのほか、伝えておきたいこと',v.other]];
     var ov=document.createElement('div');ov.id='confirm';
     ov.innerHTML='<div class="fxc"><h2>この内容で申し込みますか？</h2><p>まだ申し込みは終わっていません。下のボタンを押すと完了します。</p>'+
       '<div class="when">'+esc(whenText())+'<br>'+esc(ttl(p))+'</div><dl>'+rows.map(function(r,i){return '<dt>'+esc(r[0])+'</dt><dd'+(i===1?' class="mail"':'')+'>'+(esc(r[1])||'（なし）')+'</dd>'+(i===1?'<div class="mailnote">このアドレスに、日時のお知らせが届きます。1文字ずつ、もう一度ご確認ください。</div>':'')}).join('')+'</dl>'+
