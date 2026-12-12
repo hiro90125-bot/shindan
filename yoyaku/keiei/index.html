@@ -45,6 +45,7 @@ hr{border:0;border-top:2px solid #D5E4E6;margin:12px 0 18px}
 .day.ok.sun{color:#C0392B}
 .day.sel{background:#FFF7E6;box-shadow:inset 0 0 0 3px var(--accent),0 2px 0 var(--accent)}
 .note{margin:12px 0 0;font-size:14.5px;color:#4A6468;background:var(--soft);border-radius:12px;padding:9px 13px;line-height:1.7}
+.note a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .load{color:#4A6468;font-size:15.5px;margin:10px 0}
 #slot-head{font-size:19px;font-weight:900;color:#1C3236;margin:22px 0 2px}
 #slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
@@ -155,6 +156,8 @@ textarea.fc{min-height:124px;line-height:1.7;resize:vertical}
         <p class="done-lead" id="d-name"></p>
         <table class="t" id="d-table"></table>
         <div class="note">確認のメールをお送りしました。<br>メールが見当たらないときは、迷惑メールのフォルダもご確認ください。</div>
+        <!-- お金メモへの案内（任意。予約の入口ページ yoyaku/ と同じ言葉） -->
+        <div class="note memo">もしよければ、当日までに「<a href="https://hiro90125-bot.github.io/shindan/kaisha/" target="_blank" rel="noopener">会社と社長のお金メモ</a>」を送っていただくと、当日の話が早くなります。もちろん、なくても大丈夫です。</div>
       </section>
 
     </div>
