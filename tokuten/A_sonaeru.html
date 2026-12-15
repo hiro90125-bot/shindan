@@ -49,6 +49,9 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--green);bac
 .dis{font-size:16px;color:var(--sub);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
 @media print{body{background:#fff;font-size:14px}.wrap{max-width:none;padding:0}.card{break-inside:avoid;margin:8px 0;padding:12px 14px}.print,.note.screen{display:none}textarea,input[type=text]{background:#fff}}
+.next{display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:900;color:#fff;background:var(--gold);border-radius:14px;padding:16px;margin:16px 0 6px;line-height:1.4}
+.next small{display:block;font-size:14px;font-weight:700;opacity:.9}
+@media print{.next{display:none}}
 </style>
 </head>
 <body>
@@ -113,6 +116,7 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
   <section class="card">
     <p class="end">計画は、一人で持っているより、だれかに話したほうが強くなります。</p>
     <p class="note">一緒に見ることもできます。このLINEのトークで、いつでも一言どうぞ。</p>
+    <a class="next" href="../check/">次は、会社の優先課題を5分でチェック<small>12問・お名前や金額の入力はありません</small></a>
     <button class="print" type="button" onclick="window.print()">紙に印刷する</button>
     <p class="dis">書いた内容は、この画面の中だけで使います。どこにも送られず、保存もされません。画面を閉じると消えます。</p>
   </section>

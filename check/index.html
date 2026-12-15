@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社長の5分チェック｜経営課題セルフ診断</title>
+<meta name="description" content="12問で、会社の強みと優先課題を整理。明日からの一歩を見つけましょう。">
+<meta property="og:title" content="社長の5分チェック｜経営課題セルフ診断">
+<meta property="og:description" content="12問で、会社の強みと優先課題を整理。明日からの一歩を見つけましょう。">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F5FBF8;--white:#fff;--soft:#E3F3EE;--line:#C4E0D8;--navy:#0F4A40;--ink:#17332D;--sub:#44605A;--green:#008E78;--gold:#F07A1C;--gold-l:#FFF1E4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;font-weight:500;font-size:18px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+[hidden]{display:none!important}
+header{text-align:center;margin-bottom:18px}
+.who{display:inline-block;font-size:15px;font-weight:700;color:var(--sub);background:var(--soft);border-radius:999px;padding:5px 16px}
+h1{font-size:30px;line-height:1.4;color:var(--navy);margin:12px 0 8px;font-weight:900}
+.lead{font-size:18px;color:var(--sub);margin:0}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:22px 18px;margin:16px 0}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-size:19px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:14px;padding:16px;cursor:pointer;text-decoration:none;line-height:1.4}
+.btn small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn:disabled{background:#C9D9D4;cursor:default}
+.btn.gold{background:var(--gold)}
+.meta{font-size:15px;color:var(--sub);text-align:center;margin:10px 0 0}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.areas div{background:var(--soft);border-radius:14px;padding:12px}
+.areas b{display:block;color:var(--navy);font-size:17px}
+.areas span{font-size:14px;color:var(--sub);line-height:1.5;display:block}
+.ttl2{font-size:17px;font-weight:700;color:var(--navy);margin:0}
+/* 質問 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;color:var(--navy)}
+.qhead em{font-style:normal;color:var(--sub);font-size:15px}
+.qhead em b{color:var(--green);font-size:20px}
+.bar{display:flex;gap:4px;margin:10px 0 4px}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.done{background:var(--green)}.bar i.now{background:var(--gold)}
+.q{font-size:22px;font-weight:900;color:var(--navy);line-height:1.5;margin:0 0 6px}
+.scene{font-size:16px;color:var(--sub);margin:0 0 12px;line-height:1.6}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin:9px 0;cursor:pointer;line-height:1.5}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.opt[aria-checked="true"]{border-color:var(--green);background:var(--soft)}
+.opt[aria-checked="true"]::before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 4px #fff}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.safe{font-size:14px;color:var(--sub);text-align:center;margin:12px 0 0}
+/* 結果 */
+.pri{border-color:var(--gold);border-top-width:6px}
+.pri .k{font-size:15px;font-weight:700;color:var(--gold);margin:0}
+.pri h2{font-size:24px;line-height:1.5;color:var(--navy);margin:4px 0 10px;font-weight:900}
+.pri p{margin:0 0 10px}
+.try{background:var(--gold-l);border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.try b{display:block;color:var(--gold);font-size:16px}
+.field h3{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:20px;color:var(--navy);margin:0 0 6px}
+.tag{flex:none;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:var(--soft);color:var(--green)}
+.tag.t2{background:var(--gold-l);color:#B4530E}.tag.t3{background:#EEF0F0;color:var(--sub)}
+.cnt{font-size:14px;color:var(--sub);margin:0 0 8px}
+.cnt span{display:inline-block;margin-right:10px}
+.field p.s{margin:0}
+details{margin-top:10px}
+summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--green)}
+.qa{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
+.qa .qq{font-size:16px;font-weight:700;color:var(--navy);margin:0}
+.qa .aa{font-size:15px;color:var(--sub);margin:2px 0 6px}
+.qa .hh{font-size:16px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
+.qa .chg{margin-top:8px;font:inherit;font-size:14px;color:var(--green);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.cta{background:var(--navy);color:#fff;border:0}
+.cta h2{font-size:22px;line-height:1.5;margin:0 0 8px;color:#fff}
+.cta p{margin:0 0 14px;color:#E3F3EE;font-size:17px}
+.cta .btn{background:var(--gold)}
+.cta .sub2{font-size:15px;color:#C4E0D8;margin:12px 0 0;text-align:center}
+.cta .sub2 a{color:#fff;font-weight:700}
+.tools{display:grid;gap:10px}
+footer{text-align:center;font-size:14px;color:var(--sub);margin-top:24px}
+@media print{.cta,.tools,.safe,details summary{display:none}details>*{display:block}body{font-size:14px}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- はじめの画面 -->
+<section id="v-top">
+  <header>
+    <span class="who">中小企業の経営者のための</span>
+    <h1>社長の5分チェック</h1>
+    <p class="lead">12問で、会社の強みと優先課題を整理。<br>明日からの一歩を見つけましょう。</p>
+  </header>
+  <div class="card">
+    <button class="btn" id="start" type="button">チェックをはじめる<small>約5分・12問</small></button>
+    <p class="meta">お名前・会社名・金額の入力はありません</p>
+  </div>
+  <div class="card">
+    <p class="ttl2">見ていく4つの分野</p>
+    <div class="areas" id="area-list"></div>
+  </div>
+</section>
+
+<!-- 質問 -->
+<section id="v-q" hidden>
+  <div class="card">
+    <div class="qhead"><span id="q-area"></span><em>質問 <b id="q-no"></b> / 12</em></div>
+    <div class="bar" id="q-bar"></div>
+    <h2 class="q" id="q-text" tabindex="-1"></h2>
+    <p class="scene" id="q-scene"></p>
+    <div id="q-opts" role="radiogroup"></div>
+    <div class="nav">
+      <button class="btn ghost" id="q-back" type="button">前へ</button>
+      <button class="btn" id="q-next" type="button" disabled>次の質問へ</button>
+    </div>
+  </div>
+  <p class="safe">答えはこの画面の中だけで使います。どこにも送られず、保存もされません。</p>
+</section>
+
+<!-- 結果 -->
+<section id="v-r" hidden>
+  <header>
+    <span class="who">社長の5分チェック</span>
+    <h1 tabindex="-1" id="r-h">チェックの結果</h1>
+  </header>
+  <div class="card pri" id="r-pri"></div>
+  <p class="ttl2" style="margin:22px 4px 0">4つの分野のふり返り</p>
+  <div id="r-fields"></div>
+
+  <div class="card cta">
+    <h2>この結果を、一緒に整理しませんか</h2>
+    <p>どこから手をつけるか、会社のお金とあわせて一緒に考える時間です。オンライン（60分）でも、対面（90分）でもお受けしています。</p>
+    <a class="btn" id="r-book" href="../yoyaku/keiei/?ref=check">個別相談の日時を選ぶ<small>空いている日にちと時間が出ます</small></a>
+    <p class="sub2">先に聞いてみたいことがあれば、<a href="https://lin.ee/xwzTcId">LINEのトーク</a>で一言どうぞ。</p>
+  </div>
+
+  <div class="tools">
+    <button class="btn ghost" type="button" onclick="window.print()">結果を印刷する</button>
+    <button class="btn ghost" type="button" id="again">もう一度チェックする</button>
+  </div>
+  <p class="safe">どれから手をつけるかは、現場で気になっていることを優先してください。</p>
+</section>
+
+<footer>このページは 池田光宏 が作成しました。</footer>
+</div>
+
+<script>
+(function(){
+// 4つの分野
+var AREAS=[
+ {name:'財務管理',sub:'お金の出入りと資金繰り',strength:'入出金の時期と残高の変化を、日々の判断に生かせています。'},
+ {name:'収益構造',sub:'仕事ごとの採算と価格',strength:'仕事ごとの採算を確かめ、次の見積もりや価格に生かせています。'},
+ {name:'組織運営',sub:'社内の連携と仕事の引き継ぎ',strength:'担当者が替わっても仕事が回るように、手順と判断の基準を共有できています。'},
+ {name:'社長の役割',sub:'任せる仕事と会社の方向性',strength:'人に任せる仕事を選び、会社の先を考える時間を確保できています。'}
+];
+// 12問（3問ずつ、上の分野の順）。答え：0=定着 1=一部実践 2=これから 3=今はわからない
+var Q=[
+ {topic:'入金と支払いの予定',goal:'入金と支払いを日付順に並べる',
+  question:'来月末までの入金と支払いを、日付順に見通せますか？',
+  win:'入出金の予定を更新する習慣があります。',
+  reflect:'次の入金より先に、支払いが重なる日はありますか？',
+  scene:'仕入れや外注の支払日、給料日、取引先からの入金日を思い浮かべてください。',
+  choices:['予定表を定期的に更新している','大きな入出金だけ把握している','その都度、残高を確認する'],
+  first:'手元のカレンダーに、次の入金日と、仕入れ・外注・給与の支払日を書き込みます。入金より先に支払いが重なる日に丸をつけてみましょう。',
+  improve:'把握している大きな入出金に、口座振替や外注費の予定も加えてみましょう。毎週、予定と実際の日付を見比べる時間を決めます。',
+  ask:'経理の担当者に「次の入金までに、どんな支払いがある？」と聞き、見ている予定表を一緒に開いてみましょう。',
+  extend:'入金が一週間ずれた場合、どの支払いに影響が出るか、担当者と予定表で確かめてみましょう。'},
+ {topic:'利益と現預金のずれ',goal:'利益と預金の動きが違う理由を探る',
+  question:'月々の利益と預金残高の動きが違うとき、理由を説明できますか？',
+  win:'利益と預金のずれを毎月追えています。',
+  reflect:'先月の売上のうち、入金が今月にずれた仕事はありますか？',
+  scene:'例えば、利益は出ているのに通帳の残高が増えなかった月です。',
+  choices:['毎月、ずれの理由まで確認している','気になった月だけ調べている','利益と預金の動きを比べていない'],
+  first:'先月の試算表と通帳を並べてみましょう。売上のうち、入金が翌月以降になる取引を一つ探すところから始めます。',
+  improve:'月次の確認日に、売掛金・在庫・借入金の返済のうち、預金の動きに最も影響したものを一行で残してみましょう。',
+  ask:'帳簿を見ている人に「先月、利益と預金の増減が違った一番の理由は何だろう？」と聞いてみましょう。',
+  extend:'最近の一例を使って、利益と預金の動きが違う理由を、後継者や幹部に説明してみましょう。'},
+ {topic:'大きな支出の見通し',goal:'大きな支払いと普段の支払いの重なりを確かめる',
+  question:'設備や車両の購入、店舗・事務所の改装などを決める前に、支払った後の資金の余裕を確かめていますか？',
+  win:'大きな支払いの後の資金まで見通せています。',
+  reflect:'次に大きな支払いをする週には、ほかにどんな支払いがありますか？',
+  scene:'機械・車両・パソコンの買い替えや、改装、システムの導入も含めて考えてください。',
+  choices:['支払い後の残高まで見通している','見積額と今の残高を見比べている','必要になった時点で手配している'],
+  first:'次に予定している大きな支払いを一つ選び、見積書で支払時期を確認します。給料日や仕入れの支払いと同じ週に重なるか見てみましょう。',
+  improve:'予定表に手付金や残金の支払日を加えます。支払った後から次の入金までに、どんな出費があるかを確かめましょう。',
+  ask:'前回の大きな買い物を振り返り、「いつ、どの資料で支払い後の残高を確認したか」を担当者とたどってみましょう。',
+  extend:'使い始める時期が一か月遅れたらどうなるか、関係者と予定表を見直してみましょう。'},
+ {topic:'仕事ごとの採算',goal:'一件の仕事にかかった費用と時間をつかむ',
+  question:'どの仕事（商品・サービス）が利益を残しやすいか、案件ごとに把握していますか？',
+  win:'かかった時間も含めて、仕事ごとの採算を比べられています。',
+  reflect:'売上は似ていても、手間のかかり方が違う仕事はありますか？',
+  scene:'同じ売上でも、かかる手間や時間は仕事によって変わります。',
+  choices:['原価・外注費・かかった時間を含めて比べている','原価や外注費までは見ている','売上の大きさを中心に見ている'],
+  first:'最近終えた仕事を一つ選び、売上の横に原価、外注費、かかった時間を並べてみましょう。予想より手間がかかった所を担当者に聞いてみます。',
+  improve:'似た売上の仕事を二件選び、原価や外注費に加えて、準備から仕上げまでの時間を比べてみましょう。',
+  ask:'見積もりの担当と現場の責任者に「最近、手間の割に利益が残った仕事はどれ？」と聞き、判断の根拠を比べてみましょう。',
+  extend:'利益が残った仕事から、受け方や進め方の工夫など、別の仕事にも使える条件を一つ探しましょう。'},
+ {topic:'見積もりと実績',goal:'見積もりと実際にかかった時間を比べる',
+  question:'仕事が終わった後に、見積もりで想定した時間と、実際にかかった時間を比べていますか？',
+  win:'かかった時間の実績を、次の見積もりに生かせています。',
+  reflect:'見積もりから抜けやすい準備ややり直しの時間はありますか？',
+  scene:'準備、打ち合わせ、やり直し、移動などの時間も含めて考えてください。',
+  choices:['差を確認して、次の見積もりに生かしている','予定を大幅に超えたときだけ振り返る','終わったら次の仕事に移っている'],
+  first:'直近の一件で、見積もりの予定時間と実際にかかった時間を並べてみましょう。差が大きかった作業に印をつけます。',
+  improve:'よく受ける仕事を一つ決め、次の三回は準備と本作業の時間を分けて記録します。毎回ずれる作業を見積もりの担当と確認しましょう。',
+  ask:'見積もりの担当に「前回かかった時間をどこで見られる？」と聞き、日報や予定表と見比べてみましょう。',
+  extend:'見積もりが合うようになった例を一つ選び、どう時間を見直したか、次の担当者向けに残しましょう。'},
+ {topic:'価格を見直す根拠',goal:'取引条件を見直す材料をそろえる',
+  question:'仕入れや外注費、人件費が上がったとき、取引先に価格を見直したい理由を説明できますか？',
+  win:'商品やサービスごとに、コストの変化を説明できます。',
+  reflect:'前回の見積もりから、いちばん変わった費用は何ですか？',
+  scene:'値上げの成否は問いません。自社で用意できる説明材料を振り返ります。',
+  choices:['商品・サービスごとにコストの変化を示せる','仕入れ値の変化なら説明できる','以前の価格をそのまま使っている'],
+  first:'よく受ける仕事の、前回と今回の仕入れや外注の記録を並べます。変わった費用を一つ見つけ、理由を一行で書いてみましょう。',
+  improve:'仕入れ値の差と、一件の仕事に使う量や時間を並べます。一件あたりの変化を、取引先に話すつもりで説明してみましょう。',
+  ask:'営業や仕入れの担当者に「この仕事は、前回の見積もりから何が変わった？」と聞き、根拠になる資料を確認しましょう。',
+  extend:'直近の価格の見直しを一件選び、値引きや支払条件の変更も含めて、最終的にどれだけ手元に残ったか確かめましょう。'},
+ {topic:'仕事の引き継ぎ',goal:'一人に頼っている仕事の手順を残す',
+  question:'いつもの担当者が急に休んでも、別の人が仕事を引き継げますか？',
+  win:'担当が替わっても仕事が進むように、手順を共有できています。',
+  reflect:'担当者が明日休んだら、誰が最初の作業を引き継げますか？',
+  scene:'受注や予約の受付、請求、現場の段取りなど、止まると困る仕事を一つ思い浮かべてください。',
+  choices:['手順を共有し、別の人も対応できる','手順はあるが、本人への確認が必要','担当者しかやり方を知らない'],
+  first:'止まると困る仕事を一つ選び、担当者に「最初に何を確認する？」と聞きます。要点を写真と短い言葉で一枚にまとめてみましょう。',
+  improve:'手順書を別の人に読んでもらい、判断に迷った箇所を一つだけ書き足してみましょう。',
+  ask:'社内で「明日この担当者が休んだら、誰が何を引き継ぐ？」と聞き、手順書の場所も一緒に確かめましょう。',
+  extend:'引き継ぎがうまくいった仕事を一つ選び、どの説明が役に立ったかを次の手順書に生かしましょう。'},
+ {topic:'予定変更の共有',goal:'変更の伝え先と確認の仕方を決める',
+  question:'急な予定や納期の変更があったとき、関係者全員に伝わったか確認できますか？',
+  win:'予定の変更が伝わったかを確かめる仕組みがあります。',
+  reflect:'直近の変更は、最後に関わる担当者にいつ伝わりましたか？',
+  scene:'営業から現場、事務、お客さま対応へと、変更がどう伝わったかを思い出してください。',
+  choices:['変更内容と確認した人が一覧でわかる','連絡はするが、伝わったかは人任せ','気づいた人がその都度伝えている'],
+  first:'直近の変更を一つ取り上げ、誰から誰へ伝わったかをたどります。次回から変更内容を書く場所を一つ決めてみましょう。',
+  improve:'いつもの予定表に確認欄を一つ足します。次に予定が変わったときに、最後の担当者まで伝わったか試してみましょう。',
+  ask:'営業と現場の担当者に、同じ仕事の最新の予定をどこで確認しているか聞いてみましょう。',
+  extend:'直近の変更で、いちばん遅く知った人に、もう少し早く知るための工夫を聞いてみましょう。'},
+ {topic:'任せる判断の範囲',goal:'社員が決めてよい範囲を一つ共有する',
+  question:'社員が決めてよいことと、責任者に相談することの境目は明確ですか？',
+  win:'社員が判断できる範囲を共有できています。',
+  reflect:'最近、社員が上の返事を待っていたのはどんな場面ですか？',
+  scene:'例えば、急ぎの依頼が入ったときに、誰が仕事の順番を変えられるかです。',
+  choices:['判断の基準を共有し、実際に使っている','経験のある人なら判断できる','小さなことも責任者の返事を待つ'],
+  first:'最近、返事待ちで止まった仕事を一つ選びます。次回はどんな条件なら担当者が決めてよいか、一緒に決めましょう。',
+  improve:'経験のある人に判断の決め手を聞きます。「この場合は担当が決める」「この場合は相談」の二例にして共有しましょう。',
+  ask:'同じ急ぎの依頼を例に、社員二人に「どこまで自分で決められる？」と聞き、答えを比べてみましょう。',
+  extend:'最近、判断に迷った事例を朝礼や会議で一つ取り上げて、今の基準で対応できるか確かめましょう。'},
+ {topic:'社長の仕事の任せ方',goal:'社長の仕事を一つ、任せてみる',
+  question:'今、社長が抱えている仕事の中から、人に任せる仕事を選んでいますか？',
+  win:'任せた仕事を振り返る習慣があります。',
+  reflect:'昨日の仕事のうち、準備だけでも人に任せられるものはありますか？',
+  scene:'見積もりの確認や日々の手配、支払いの承認など、社長に集まってくる仕事を思い出してください。',
+  choices:['任せる仕事を決め、振り返りもしている','候補はあるが、つい自分でやってしまう','自分がやる前提で仕事を回している'],
+  first:'昨日の仕事を三つ書き出します。一つだけ選び、最初の準備を誰に頼めそうか、本人と話してみましょう。',
+  improve:'候補の仕事を一つ選び、期待する仕上がりと、途中で相談してほしい場面を伝えて、一度任せてみましょう。',
+  ask:'身近な社員に「社長が一日いなかったら、何が止まる？」と聞き、最初に出た仕事を一緒に振り返りましょう。',
+  extend:'仕事を任せた相手に「どこまで自分で決められたら、もっと進めやすい？」と聞いてみましょう。'},
+ {topic:'会社の方向性',goal:'これから増やしたい仕事を言葉にする',
+  question:'一年後にどんな仕事を増やしたいか、社員と共有できていますか？',
+  win:'増やしたい仕事について、社員と話せています。',
+  reflect:'来年も受けたい仕事を、社員も同じように思い浮かべられますか？',
+  scene:'例えば、得意な分野の仕事を増やす、新しいお客さまの層に広げる、といった方向性です。',
+  choices:['具体例を伝え、社員の理解も確かめている','自分の中にはあるが、共有は時々だけ','目の前の仕事に追われて考えられていない'],
+  first:'この一年で「また受けたい」と思った仕事を一つ挙げます。そう感じた理由を、次の打ち合わせで社員に話してみましょう。',
+  improve:'「来年はこんな仕事を増やしたい」と具体例を一つ伝え、社員には何を準備したいか聞いてみましょう。',
+  ask:'社員に「うちがこれから増やしたい仕事は何だと思う？」と聞き、自分が思い描く方向と重なる点を探しましょう。',
+  extend:'今の方向性に合う引き合いがあったら、どこに魅力を感じたかを社内で共有しましょう。'},
+ {topic:'経営を考える時間',goal:'今のやり方を見直す時間をつくる',
+  question:'日々の業務から少し離れて、会社のやり方を見直す時間を取れていますか？',
+  win:'会社のやり方を見直す時間を、定期的に取れています。',
+  reflect:'昔から続けているその仕事は、今、誰の役に立っていますか？',
+  scene:'先代から受け継いだ習慣や、創業時から続けている仕事の進め方も対象です。',
+  choices:['定期的に時間を取り、見直しを試している','時間が空いたときに考えている','日々の対応で一日が終わってしまう'],
+  first:'今週の予定に15分だけ確保します。長く続く仕事を一つ選び、「誰のために、何のために続けているか」を書いてみましょう。',
+  improve:'次の見直し日を今のうちに決めます。昔からの手順を一つ選び、残したい理由と変えてみたい点を社員に聞きましょう。',
+  ask:'先月の予定表を開き、会社のこれからを考えた時間がどこにあったか、振り返ってみましょう。',
+  extend:'最近変えたやり方を一つ選び、続けたい点と以前に戻したい点を、引き継いだ人と振り返りましょう。'}
+];
+var STATES=['定着','一部実践','これから','未確認'];
+var ACTIONS=['extend','improve','first','ask'];
+var TAGS=['強みを活かす','習慣にする','優先して整える','現状を確認'];
+var RANK=[2,3,1,0];
+function opts(q){return q.choices.concat(['今はわからない'])}
+function hint(i,v){return Q[i][ACTIONS[v]]}
+
+// 判定（もとの診断と同じ考え方）
+function diagnose(ans){
+  var fields=AREAS.map(function(a,idx){
+    var vals=ans.slice(idx*3,idx*3+3);
+    var count=STATES.map(function(_,k){return vals.filter(function(v){return v===k}).length});
+    var focus=RANK.filter(function(v){return count[v]})[0];
+    var chosen=idx*3+vals.indexOf(focus);
+    var topic=Q[chosen].topic;
+    var solid=vals.indexOf(0);
+    var intro=focus===3?'「'+topic+'」は、まだ確かめられていません。':solid>=0?Q[idx*3+solid].win:'「'+topic+'」を振り返ってみましょう。';
+    var summary=focus===0?a.strength:intro+Q[chosen].reflect;
+    return {area:a,index:idx,chosen:chosen,focus:focus,count:count,summary:summary,tag:TAGS[focus],hint:hint(chosen,focus)};
+  });
+  var sorted=fields.slice().sort(function(a,b){
+    for(var j=0;j<RANK.length;j++){var r=RANK[j];if(a.count[r]!==b.count[r])return b.count[r]-a.count[r]}
+    return a.index-b.index;
+  });
+  var p=sorted[0];
+  var same=fields.filter(function(f){return f.count.every(function(n,i){return p.count[i]===n})}).length>1;
+  return {fields:fields,priority:p,same:same};
+}
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ans=[],cur=0;
+
+$('area-list').innerHTML=AREAS.map(function(a){return '<div><b>'+esc(a.name)+'</b><span>'+esc(a.sub)+'</span></div>'}).join('');
+
+function show(v){['v-top','v-q','v-r'].forEach(function(id){$(id).hidden=id!==v});window.scrollTo(0,0)}
+
+function renderQ(){
+  var q=Q[cur];
+  $('q-area').textContent=AREAS[Math.floor(cur/3)].name;
+  $('q-no').textContent=(cur<9?'0':'')+(cur+1);
+  $('q-bar').innerHTML=Q.map(function(_,i){return '<i class="'+(i<cur?'done':i===cur?'now':'')+'"></i>'}).join('');
+  $('q-text').textContent=q.question;
+  $('q-scene').textContent=q.scene;
+  $('q-opts').innerHTML=opts(q).map(function(o,i){return '<button type="button" class="opt" role="radio" aria-checked="'+(ans[cur]===i)+'" data-v="'+i+'">'+esc(o)+'</button>'}).join('');
+  $('q-back').textContent=cur===0?'はじめへ':'前の質問';
+  $('q-next').textContent=cur===Q.length-1?'結果を見る':'次の質問へ';
+  $('q-next').disabled=ans[cur]==null;
+  show('v-q'); $('q-text').focus({preventScroll:true});
+}
+$('q-opts').addEventListener('click',function(e){
+  var b=e.target.closest('.opt'); if(!b)return;
+  ans[cur]=+b.getAttribute('data-v');
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-checked',x===b)});
+  $('q-next').disabled=false;
+});
+var editing=false;
+$('q-next').addEventListener('click',function(){ if(ans[cur]==null)return; if(editing||cur===Q.length-1){editing=false;renderR()}else{cur++;renderQ()} });
+$('q-back').addEventListener('click',function(){ if(editing){editing=false;renderR();return} if(cur===0){show('v-top')}else{cur--;renderQ()} });
+$('start').addEventListener('click',function(){cur=0;renderQ()});
+$('again').addEventListener('click',function(){ans=[];cur=0;editing=false;show('v-top')});
+
+function renderR(){
+  var d=diagnose(ans), p=d.priority, q=Q[p.chosen];
+  var pri;
+  if(p.focus===0){
+    pri='<p class="k">4つの分野すべてで、定着しています</p><h2>いまの強みを、次の人へ</h2>'+
+      '<p>どの分野も、やり方が社内に根づいています。</p>'+
+      '<div class="try"><b>今週、試してみること</b>'+esc(p.hint)+'</div>';
+  }else{
+    pri='<p class="k">最初に取り組む優先課題　／　'+esc(p.area.name)+'</p><h2>'+esc(q.goal)+'</h2>'+
+      '<p>「'+esc(q.topic)+'」への答えは「'+esc(opts(q)[ans[p.chosen]])+'」でした。'+
+      (d.same?'同じくらい優先したい分野がほかにもあるため、質問の順に一つ選んでいます。':'')+'</p>'+
+      '<div class="try"><b>今週、試してみること</b>'+esc(p.hint)+'</div>';
+  }
+  $('r-pri').innerHTML=pri;
+  $('r-fields').innerHTML=d.fields.map(function(f){
+    var cnt=f.count.map(function(n,i){return n?'<span>'+STATES[i]+' '+n+'件</span>':''}).join('');
+    var qa=[0,1,2].map(function(k){var i=f.index*3+k,qq=Q[i];
+      return '<div class="qa"><p class="qq">'+esc(qq.question)+'</p><p class="aa">答え：'+esc(opts(qq)[ans[i]])+'</p><p class="hh">'+esc(hint(i,ans[i]))+'</p>'+
+        '<button type="button" class="chg" data-i="'+i+'">この答えを変える</button></div>'}).join('');
+    return '<div class="card field"><h3>'+esc(f.area.name)+'<span class="tag t'+f.focus+'">'+esc(f.tag)+'</span></h3>'+
+      '<p class="cnt">'+cnt+'</p><p class="s">'+esc(f.summary)+'</p>'+
+      '<details><summary>3問の答えと、ヒントを見る</summary>'+qa+'</details></div>';
+  }).join('');
+  show('v-r'); $('r-h').focus({preventScroll:true});
+}
+$('r-fields').addEventListener('click',function(e){
+  var b=e.target.closest('.chg'); if(!b)return;
+  cur=+b.getAttribute('data-i'); editing=true; renderQ();
+  $('q-next').textContent='結果にもどる'; $('q-back').textContent='変えずにもどる';
+});
+})();
+</script>
+</body>
+</html>
